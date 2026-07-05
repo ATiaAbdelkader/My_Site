@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/lib/language-context';
 import { Language } from '@/lib/translations';
@@ -17,6 +17,7 @@ export default function Navbar() {
   const { language, setLanguage, t, dir } = useLanguage();
   const { theme, setTheme } = useTheme();
   const router = useRouter();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -75,13 +76,31 @@ export default function Navbar() {
   };
 
   const handleNavClick = (item: string) => {
+    // 1. If this nav item points to a separate page (e.g. /publications),
+    //    navigate there directly.
     if (pageRoutes[item]) {
-      // Navigate to the separate page using Next.js router (no full reload)
       router.push(pageRoutes[item]);
       setIsOpen(false);
-    } else {
-      scrollToSection(sectionIds[item]);
+      return;
     }
+
+    // 2. If we're already on the homepage, just scroll to the section.
+    if (pathname === '/') {
+      scrollToSection(sectionIds[item]);
+      return;
+    }
+
+    // 3. Otherwise, navigate back to the homepage WITH a hash, then scroll
+    //    after the route loads. This fixes the bug where clicking a nav item
+    //    from /publications did nothing because the section didn't exist.
+    const sectionId = sectionIds[item];
+    router.push(`/#${sectionId}`);
+    // Wait for the homepage to render, then scroll into view.
+    setTimeout(() => {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 250);
+    setIsOpen(false);
   };
 
   return (
