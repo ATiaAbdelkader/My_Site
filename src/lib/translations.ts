@@ -11,6 +11,7 @@ export interface Translations {
     talks: string;
     teaching: string;
     grants: string;
+    timeline: string;
     services: string;
     achievements: string;
     gallery: string;
@@ -209,6 +210,7 @@ export const translations: Record<Language, Translations> = {
       talks: 'محاضرات',
       teaching: 'تدريس',
       grants: 'منح',
+      timeline: 'المسار',
       services: 'الخدمات',
       achievements: 'الإنجازات',
       gallery: 'معرض',
@@ -466,6 +468,7 @@ export const translations: Record<Language, Translations> = {
       talks: 'Talks',
       teaching: 'Teaching',
       grants: 'Grants',
+      timeline: 'Timeline',
       services: 'Services',
       achievements: 'Achievements',
       gallery: 'Gallery',
@@ -723,6 +726,7 @@ export const translations: Record<Language, Translations> = {
       talks: 'Conférences',
       teaching: 'Enseignement',
       grants: 'Subventions',
+      timeline: 'Parcours',
       services: 'Services',
       achievements: 'Réalisations',
       gallery: 'Galerie',

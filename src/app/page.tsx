@@ -12,6 +12,7 @@ import AcademicProfiles from '@/components/AcademicProfiles';
 import Talks from '@/components/Talks';
 import Teaching from '@/components/Teaching';
 import Grants from '@/components/Grants';
+import ResearchTimeline from '@/components/ResearchTimeline';
 import Services from '@/components/Services';
 import Achievements from '@/components/Achievements';
 import KnowledgeHub from '@/components/KnowledgeHub';
@@ -64,6 +65,7 @@ export default function Home() {
         <Talks />
         <Teaching />
         <Grants />
+        <ResearchTimeline />
         <Services />
         <Achievements />
         <ImageGallery />
