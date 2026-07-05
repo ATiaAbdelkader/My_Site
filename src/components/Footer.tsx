@@ -7,10 +7,13 @@ import { enabledProfiles } from '@/data/academic-profiles';
 
 export default function Footer() {
   const { t, language } = useLanguage();
-  const [isOnline, setIsOnline] = useState(true);
+  // Lazy initializer — runs once on first client render, no cascading effect.
+  // SSR-safe: defaults to true on the server (where navigator is undefined).
+  const [isOnline, setIsOnline] = useState(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine : true
+  );
 
   useEffect(() => {
-    setIsOnline(navigator.onLine);
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
     window.addEventListener('online', handleOnline);

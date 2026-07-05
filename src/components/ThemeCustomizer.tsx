@@ -21,14 +21,7 @@ export default function ThemeCustomizer() {
   const [isOpen, setIsOpen] = useState(false);
   const [currentAccent, setCurrentAccent] = useState('cyan');
 
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      applyAccent(saved);
-      setCurrentAccent(saved);
-    }
-  }, []);
-
+  // Declare applyAccent BEFORE the effect that uses it (avoids "used before declaration")
   const applyAccent = (colorValue: string) => {
     const color = accentColors.find((c) => c.value === colorValue);
     if (!color) return;
@@ -41,6 +34,14 @@ export default function ThemeCustomizer() {
     root.style.setProperty('--custom-cyan', color.primary);
     root.style.setProperty('--custom-cyan-light', color.light);
   };
+
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      applyAccent(saved);
+      setCurrentAccent(saved);
+    }
+  }, []);
 
   const selectAccent = (colorValue: string) => {
     setCurrentAccent(colorValue);
@@ -95,7 +96,7 @@ export default function ThemeCustomizer() {
                       ? 'bg-white/10 ring-2'
                       : 'hover:bg-white/5'
                   }`}
-                  style={{ ringColor: currentAccent === color.value ? color.primary : undefined }}
+                  style={{ '--tw-ring-color': currentAccent === color.value ? color.primary : undefined } as React.CSSProperties}
                 >
                   <div
                     className="w-8 h-8 rounded-full relative"

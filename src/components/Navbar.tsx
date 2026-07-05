@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/lib/language-context';
 import { Language } from '@/lib/translations';
@@ -15,6 +16,7 @@ const langLabels: Record<Language, string> = { ar: 'AR', en: 'EN', fr: 'FR' };
 export default function Navbar() {
   const { language, setLanguage, t, dir } = useLanguage();
   const { theme, setTheme } = useTheme();
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -73,8 +75,8 @@ export default function Navbar() {
 
   const handleNavClick = (item: string) => {
     if (pageRoutes[item]) {
-      // Navigate to the separate page
-      window.location.href = pageRoutes[item];
+      // Navigate to the separate page using Next.js router (no full reload)
+      router.push(pageRoutes[item]);
       setIsOpen(false);
     } else {
       scrollToSection(sectionIds[item]);

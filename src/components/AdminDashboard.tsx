@@ -69,12 +69,7 @@ export default function AdminDashboard() {
     }
   }, []);
 
-  useEffect(() => {
-    if (isAuthenticated) {
-      fetchSubmissions();
-    }
-  }, [isAuthenticated]);
-
+  // Declare fetchSubmissions BEFORE the effect that uses it (avoids "used before declaration")
   const fetchSubmissions = async () => {
     setLoading(true);
     try {
@@ -88,6 +83,12 @@ export default function AdminDashboard() {
     }
     setLoading(false);
   };
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchSubmissions();
+    }
+  }, [isAuthenticated]);
 
   // Count submissions by subject
   const subjectCounts = submissions.reduce((acc, s) => {
