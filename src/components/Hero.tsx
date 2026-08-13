@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/lib/language-context';
-import { ArrowDown, Mail } from 'lucide-react';
+import { ArrowDown, CalendarDays, Mail } from 'lucide-react';
 import TypewriterText from '@/components/TypewriterText';
 
 function AnimatedCounter({ target, duration = 2000, suffix = '' }: { target: number; duration?: number; suffix?: string }) {
@@ -54,7 +54,7 @@ export default function Hero() {
   ];
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="hero" aria-labelledby="hero-title" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background gradient */}
       <div className="absolute inset-0 dark:bg-gradient-to-br dark:from-[#0a0e27] dark:via-[#0f1538] dark:to-[#0a0e27] bg-gradient-to-br from-slate-50 via-white to-cyan-50" />
       
@@ -97,6 +97,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
+            id="hero-title"
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight"
           >
             <span className="dark:text-white text-gray-900">{t.hero.title}</span>{' '}
@@ -137,6 +138,17 @@ export default function Hero() {
               {t.hero.cta2}
             </button>
           </motion.div>
+
+          <motion.button
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.75 }}
+            onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}
+            className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold dark:text-cyan-300 text-cyan-700 hover:text-cyan-500 dark:hover:text-cyan-200 transition-colors underline underline-offset-4 decoration-cyan-400/50 hover:decoration-cyan-400 min-h-[44px]"
+          >
+            <CalendarDays size={16} aria-hidden="true" />
+            {t.nav.booking}
+          </motion.button>
 
           {/* Stats */}
           <motion.div

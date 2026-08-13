@@ -18,6 +18,7 @@ export interface Translations {
     knowledge: string;
     booking: string;
     contact: string;
+    more: string;
   };
   hero: {
     badge: string;
@@ -217,6 +218,7 @@ export const translations: Record<Language, Translations> = {
       knowledge: 'أفكار',
       booking: 'حجز',
       contact: 'تواصل',
+      more: 'المزيد',
     },
     hero: {
       badge: 'باحث دكتوراه | مدرب | مبتكر',
@@ -475,6 +477,7 @@ export const translations: Record<Language, Translations> = {
       knowledge: 'Insights',
       booking: 'Booking',
       contact: 'Contact',
+      more: 'More',
     },
     hero: {
       badge: 'PhD Researcher | Trainer | Innovator',
@@ -733,6 +736,7 @@ export const translations: Record<Language, Translations> = {
       knowledge: 'Savoir',
       booking: 'Réservation',
       contact: 'Contact',
+      more: 'Plus',
     },
     hero: {
       badge: 'Doctorant | Formateur | Innovateur',

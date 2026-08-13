@@ -1,10 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 
+function asTrimmedString(value: unknown) {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { name, email, subject, message } = body;
+    const body = (await request.json()) as Record<string, unknown>;
+    const name = asTrimmedString(body.name);
+    const email = asTrimmedString(body.email).toLowerCase();
+    const subject = asTrimmedString(body.subject);
+    const message = asTrimmedString(body.message);
 
     if (!name || !email || !subject || !message) {
       return NextResponse.json(
@@ -21,22 +28,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (message.trim().length < 10) {
+    if (message.length < 10) {
       return NextResponse.json(
         { error: 'Message must be at least 10 characters' },
         { status: 400 }
       );
     }
 
-    // Try to save to database (works on local/VPS with SQLite,
-    // may fail on serverless platforms like Vercel)
     try {
       const submission = await db.contactSubmission.create({
         data: {
-          name: name.trim(),
-          email: email.trim().toLowerCase(),
-          subject: subject.trim(),
-          message: message.trim(),
+          name,
+          email,
+          subject,
+          message,
         },
       });
 
@@ -46,12 +51,9 @@ export async function POST(request: NextRequest) {
       );
     } catch (dbError) {
       console.error('Database save error:', dbError);
-      // On serverless platforms, DB might not be available
-      // Return success anyway so the form doesn't show an error to the user
-      // In production, you should connect a persistent database (PostgreSQL, etc.)
       return NextResponse.json(
-        { success: true, id: 'pending', note: 'Message received. We will get back to you soon.' },
-        { status: 201 }
+        { error: 'We could not save your message. Please try again shortly.' },
+        { status: 503 }
       );
     }
   } catch (error) {

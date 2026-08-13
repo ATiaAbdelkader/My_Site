@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/lib/language-context';
-import { ChevronRight, Globe, Sparkles, Rocket, ArrowRight, X } from 'lucide-react';
+import { Globe, Sparkles, ArrowRight, X } from 'lucide-react';
 
 const STORAGE_KEY = 'portfolio-onboarding-completed';
 
@@ -11,7 +11,7 @@ interface OnboardingProps {
   onComplete: () => void;
 }
 
-type Step = 'welcome' | 'language' | 'theme' | 'tour' | 'complete';
+type Step = 'welcome' | 'language' | 'tour' | 'complete';
 
 // Floating particle component
 function Particles() {
@@ -89,57 +89,38 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
 
   const tourSteps = [
     {
-      icon: '🌾',
-      title: language === 'ar' ? 'باحث ومبتكر زراعي' : language === 'fr' ? 'Chercheur & Innovateur Agricole' : 'Agricultural Researcher & Innovator',
-      desc: language === 'ar'
-        ? 'أكثر من 15 عامًا من الخبرة في البحث العلمي والتدريب والابتكار في القطاع الزراعي'
-        : language === 'fr'
-        ? "Plus de 15 ans d'expérience en recherche scientifique, formation et innovation agricole"
-        : '15+ years of experience in scientific research, training, and agricultural innovation',
-    },
-    {
       icon: '🔬',
-      title: language === 'ar' ? 'أبحاث الإنتاج الحيواني' : language === 'fr' ? 'Recherche en Production Animale' : 'Animal Production Research',
+      title: language === 'ar' ? 'البحث والتأثير' : language === 'fr' ? 'Recherche & Impact' : 'Research & Impact',
       desc: language === 'ar'
-        ? 'باحث دكتوراه متخصص في جودة السائل المنوي وتحسين الأداء التناسلي للماشية في البيئات الجافة'
+        ? 'اكتشف أبحاث الدكتوراه والمشاريع التطبيقية في الإنتاج الحيواني والزراعة الرقمية.'
         : language === 'fr'
-        ? "Doctorant spécialisé dans la qualité du sperme et l'amélioration des performances reproductives en zones arides"
-        : 'PhD researcher specializing in semen quality and reproductive performance improvement in arid environments',
+        ? 'Découvrez les recherches doctorales et les projets appliqués en production animale et agriculture numérique.'
+        : 'Explore doctoral research and applied projects in animal production and digital agriculture.',
     },
     {
       icon: '🎓',
-      title: language === 'ar' ? 'التدريب وبناء القدرات' : language === 'fr' ? 'Formation & Renforcement des Capacités' : 'Training & Capacity Building',
+      title: language === 'ar' ? 'التدريب والخدمات' : language === 'fr' ? 'Formation & Services' : 'Training & Services',
       desc: language === 'ar'
-        ? 'مدرب رئيسي مساعد في FBS مع أكثر من 500 متدرب و60+ شهادة دولية من مؤسسات عالمية'
+        ? 'تعرف على برامج التدريب والاستشارات المصممة لتحويل المعرفة إلى نتائج عملية.'
         : language === 'fr'
-        ? 'Formateur Maître Assistant FBS avec plus de 500 stagiaires et 60+ certifications internationales'
-        : 'FBS Assistant Master Trainer with 500+ trainees and 60+ international certifications from world-class institutions',
+        ? 'Découvrez les programmes de formation et de conseil conçus pour transformer les connaissances en résultats pratiques.'
+        : 'Find training programs and consulting services designed to turn knowledge into practical results.',
     },
     {
-      icon: '💡',
-      title: language === 'ar' ? 'الابتكار الرقمي' : language === 'fr' ? 'Innovation Numérique' : 'Digital Innovation',
+      icon: '📅',
+      title: language === 'ar' ? 'لنبدأ محادثة' : language === 'fr' ? 'Commençons une conversation' : 'Start a Conversation',
       desc: language === 'ar'
-        ? 'تطوير تطبيقات ذكية بالذكاء الاصطناعي ومنصات رقمية زراعية وأنظمة زراعة مائية متكاملة'
+        ? 'احجز استشارة أو أرسل رسالة للتواصل حول بحث أو تدريب أو مشروع جديد.'
         : language === 'fr'
-        ? "Développement d'applications IA, plateformes numériques agricoles et systèmes hydroponiques intégrés"
-        : 'Building AI-powered apps, digital agricultural platforms, and integrated hydroponic/aquaponic systems',
-    },
-    {
-      icon: '🌍',
-      title: language === 'ar' ? 'حضور دولي' : language === 'fr' ? 'Présence Internationale' : 'Global Presence',
-      desc: language === 'ar'
-        ? 'مؤتمرات في بيرو وسويسرا وتونس والجزائر. عضو في ASM, EAS, IAPA وسفير ABF'
-        : language === 'fr'
-        ? 'Conférences au Pérou, Suisse, Tunisie et Algérie. Membre ASM, EAS, IAPA et Ambassadeur ABF'
-        : 'Conferences in Peru, Switzerland, Tunisia & Algeria. Member of ASM, EAS, IAPA & ABF Ambassador',
+        ? 'Réservez une consultation ou envoyez un message pour parler de recherche, formation ou projet.'
+        : 'Book a consultation or send a message about research, training, or a new project.',
     },
   ];
 
   const goNext = useCallback(() => {
     setDirection(1);
     if (step === 'welcome') setStep('language');
-    else if (step === 'language') setStep('theme');
-    else if (step === 'theme') setStep('tour');
+    else if (step === 'language') setStep('tour');
     else if (step === 'tour') {
       if (tourStep < tourSteps.length - 1) setTourStep(tourStep + 1);
       else setStep('complete');
@@ -149,10 +130,9 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
   const goBack = useCallback(() => {
     setDirection(-1);
     if (step === 'language') setStep('welcome');
-    else if (step === 'theme') setStep('language');
     else if (step === 'tour') {
       if (tourStep > 0) setTourStep(tourStep - 1);
-      else setStep('theme');
+      else setStep('language');
     }
   }, [step, tourStep]);
 
@@ -207,7 +187,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
 
       {/* Progress dots */}
       <div className="absolute bottom-8 sm:bottom-10 flex gap-2 z-20">
-        {['welcome', 'language', 'theme', 'tour', 'complete'].map((s, i) => (
+        {['welcome', 'language', 'tour', 'complete'].map((s, i) => (
           <motion.div
             key={s}
             className="w-2 h-2 rounded-full"
@@ -351,69 +331,6 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
               >
                 {language === 'ar' ? 'التالي' : language === 'fr' ? 'Suivant' : 'Next'}
                 <ArrowRight size={16} className={language === 'ar' ? 'rotate-180' : ''} />
-              </motion.button>
-            </motion.div>
-          )}
-
-          {/* ===== THEME STEP ===== */}
-          {step === 'theme' && (
-            <motion.div
-              key="theme"
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.5, ease: 'easeInOut' }}
-              className="text-center"
-            >
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-                className="text-6xl mb-6"
-              >
-                🌙
-              </motion.div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
-                {language === 'ar' ? 'المظهر الداكن مفعّل' : language === 'fr' ? 'Mode sombre activé' : 'Dark Mode is On'}
-              </h2>
-              <p className="text-gray-400 mb-6">
-                {language === 'ar'
-                  ? 'الموقع يعمل بأفضل شكل مع المظهر الداكن. يمكنك التبديل لاحقًا من شريط التنقل.'
-                  : language === 'fr'
-                  ? "Le site fonctionne mieux en mode sombre. Vous pouvez basculer plus tard depuis la barre de navigation."
-                  : 'This site looks best in dark mode. You can toggle it later from the navbar.'}
-              </p>
-              <div className="flex gap-4 justify-center mb-8">
-                <div className="w-32 h-44 rounded-xl bg-[#0a0e27] border-2 border-cyan-400 p-3 flex flex-col items-center gap-2 shadow-lg shadow-cyan-500/10">
-                  <div className="w-full h-3 rounded bg-cyan-400/30" />
-                  <div className="w-3/4 h-2 rounded bg-white/10" />
-                  <div className="w-full h-2 rounded bg-white/10" />
-                  <div className="w-1/2 h-2 rounded bg-amber-400/30" />
-                  <div className="mt-auto text-xs text-cyan-400 font-medium">
-                    {language === 'ar' ? 'داكن' : language === 'fr' ? 'Sombre' : 'Dark'}
-                  </div>
-                </div>
-                <div className="w-32 h-44 rounded-xl bg-white border-2 border-gray-200 p-3 flex flex-col items-center gap-2 opacity-40">
-                  <div className="w-full h-3 rounded bg-cyan-500/30" />
-                  <div className="w-3/4 h-2 rounded bg-gray-200" />
-                  <div className="w-full h-2 rounded bg-gray-200" />
-                  <div className="w-1/2 h-2 rounded bg-amber-500/30" />
-                  <div className="mt-auto text-xs text-gray-500 font-medium">
-                    {language === 'ar' ? 'فاتح' : language === 'fr' ? 'Clair' : 'Light'}
-                  </div>
-                </div>
-              </div>
-              <motion.button
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                onClick={goNext}
-                className="px-8 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-cyan-600 text-white font-semibold hover:from-cyan-400 hover:to-cyan-500 transition-all shadow-lg shadow-cyan-500/25 flex items-center gap-2 mx-auto min-h-[48px]"
-              >
-                <Rocket size={16} />
-                {language === 'ar' ? 'ابدأ الجولة' : language === 'fr' ? 'Commencer la visite' : 'Start the Tour'}
               </motion.button>
             </motion.div>
           )}

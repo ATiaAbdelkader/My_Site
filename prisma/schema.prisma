@@ -36,3 +36,19 @@ model ContactSubmission {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model BookingRequest {
+  id               String   @id @default(cuid())
+  consultationType String
+  date             String
+  time             String
+  timezone         String   @default("UTC")
+  name             String
+  email            String
+  status           String   @default("pending")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([date, time])
+  @@index([email])
+}

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/lib/language-context';
-import { Calendar, Clock, CheckCircle, MapPin } from 'lucide-react';
+import { Calendar, Clock, CheckCircle, MapPin, Loader2 } from 'lucide-react';
 
 interface TimeSlot {
   time: string;
@@ -47,6 +47,8 @@ export default function BookingCalendar() {
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [selectedType, setSelectedType] = useState<string | null>(null);
   const [booked, setBooked] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
 
@@ -64,9 +66,38 @@ export default function BookingCalendar() {
     };
   });
 
-  const handleBook = () => {
-    if (!name || !email || !selectedDate || !selectedTime || !selectedType) return;
-    setBooked(true);
+  const handleBook = async () => {
+    if (!name || !email || !selectedDate || !selectedTime || !selectedType || status === 'loading') return;
+
+    setStatus('loading');
+    setErrorMessage('');
+
+    try {
+      const response = await fetch('/api/booking', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          consultationType: selectedType,
+          date: selectedDate,
+          time: selectedTime,
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+          name,
+          email,
+        }),
+      });
+
+      const data = (await response.json()) as { error?: string };
+      if (!response.ok) {
+        setErrorMessage(data.error || 'We could not save your booking request. Please try again.');
+        setStatus('error');
+        return;
+      }
+
+      setBooked(true);
+    } catch {
+      setErrorMessage('Network error. Please check your connection and try again.');
+      setStatus('error');
+    }
   };
 
   const labels = {
@@ -228,11 +259,15 @@ export default function BookingCalendar() {
 
               <button
                 onClick={handleBook}
-                disabled={!name || !email}
-                className="w-full px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-cyan-600 text-white font-semibold hover:from-cyan-400 hover:to-cyan-500 transition-all shadow-lg shadow-cyan-500/25 disabled:opacity-40 disabled:cursor-not-allowed min-h-[48px]"
+                disabled={!name || !email || status === 'loading'}
+                className="w-full px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-cyan-600 text-white font-semibold hover:from-cyan-400 hover:to-cyan-500 transition-all shadow-lg shadow-cyan-500/25 disabled:opacity-40 disabled:cursor-not-allowed min-h-[48px] flex items-center justify-center gap-2"
               >
+                {status === 'loading' ? <Loader2 size={18} className="animate-spin" /> : null}
                 {labels.confirm}
               </button>
+              {status === 'error' && (
+                <p className="text-sm text-red-400" role="alert">{errorMessage}</p>
+              )}
             </motion.div>
           )}
         </div>

@@ -1,24 +1,31 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/lib/language-context';
 import { Language } from '@/lib/translations';
 import { useTheme } from 'next-themes';
-import { Sun, Moon, Menu, X } from 'lucide-react';
+import { Sun, Moon, Menu, X, ChevronDown } from 'lucide-react';
 import ThemeCustomizer from '@/components/ThemeCustomizer';
 
-const navItems = ['home', 'about', 'skills', 'experience', 'projects', 'publications', 'talks', 'teaching', 'grants', 'timeline', 'services', 'achievements', 'gallery', 'knowledge', 'booking', 'contact'] as const;
+const primaryNavItems = ['home', 'about', 'projects', 'publications', 'services', 'booking', 'contact'] as const;
+const secondaryNavItems = ['skills', 'experience', 'talks', 'teaching', 'grants', 'timeline', 'achievements', 'gallery', 'knowledge'] as const;
+const allNavItems = [...primaryNavItems, ...secondaryNavItems] as const;
 
 const langLabels: Record<Language, string> = { ar: 'AR', en: 'EN', fr: 'FR' };
+
+type NavItem = (typeof allNavItems)[number];
 
 export default function Navbar() {
   const { language, setLanguage, t, dir } = useLanguage();
   const { theme, setTheme } = useTheme();
   const router = useRouter();
   const pathname = usePathname();
+  const moreMenuRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const [isMobileMoreOpen, setIsMobileMoreOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -33,12 +40,40 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handlePointerDown = (event: PointerEvent) => {
+      if (moreMenuRef.current && !moreMenuRef.current.contains(event.target as Node)) {
+        setIsMoreOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMoreOpen(false);
+        setIsMobileMoreOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  const closeMenus = () => {
+    setIsOpen(false);
+    setIsMoreOpen(false);
+    setIsMobileMoreOpen(false);
+  };
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
-      setIsOpen(false);
     }
+    closeMenus();
   };
 
   const toggleTheme = () => {
@@ -51,7 +86,7 @@ export default function Navbar() {
     setLanguage(next);
   };
 
-  const sectionIds: Record<string, string> = {
+  const sectionIds: Record<NavItem, string> = {
     home: 'hero',
     about: 'about',
     skills: 'skills',
@@ -70,38 +105,51 @@ export default function Navbar() {
     contact: 'contact',
   };
 
-  // Items that navigate to a separate page instead of scrolling
-  const pageRoutes: Record<string, string> = {
+  const pageRoutes: Partial<Record<NavItem, string>> = {
     publications: '/publications',
   };
 
-  const handleNavClick = (item: string) => {
-    // 1. If this nav item points to a separate page (e.g. /publications),
-    //    navigate there directly.
+  const handleLogoClick = () => {
+    closeMenus();
+    if (pathname === '/') {
+      scrollToSection('hero');
+    } else {
+      router.push('/#hero');
+    }
+  };
+
+  const handleNavClick = (item: NavItem) => {
     if (pageRoutes[item]) {
-      router.push(pageRoutes[item]);
-      setIsOpen(false);
+      router.push(pageRoutes[item]!);
+      closeMenus();
       return;
     }
 
-    // 2. If we're already on the homepage, just scroll to the section.
     if (pathname === '/') {
       scrollToSection(sectionIds[item]);
       return;
     }
 
-    // 3. Otherwise, navigate back to the homepage WITH a hash, then scroll
-    //    after the route loads. This fixes the bug where clicking a nav item
-    //    from /publications did nothing because the section didn't exist.
     const sectionId = sectionIds[item];
     router.push(`/#${sectionId}`);
-    // Wait for the homepage to render, then scroll into view.
-    setTimeout(() => {
-      const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    window.setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
     }, 250);
-    setIsOpen(false);
+    closeMenus();
   };
+
+  const renderNavButton = (item: NavItem, mobile = false) => (
+    <button
+      key={item}
+      onClick={() => handleNavClick(item)}
+      className={mobile
+        ? 'w-full text-left rtl:text-right px-4 py-3 rounded-lg text-sm font-medium dark:text-gray-300 text-gray-600 dark:hover:text-cyan-400 hover:text-cyan-600 dark:hover:bg-slate-800/40 hover:bg-gray-50 transition-colors min-h-[44px]'
+        : 'px-3 py-2 rounded-lg text-sm font-medium dark:text-gray-300 text-gray-600 dark:hover:text-cyan-400 hover:text-cyan-600 transition-colors min-h-[44px]'}
+      role={mobile ? undefined : 'menuitem'}
+    >
+      {t.nav[item]}
+    </button>
+  );
 
   return (
     <motion.nav
@@ -116,10 +164,10 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
-          {/* Logo */}
           <button
-            onClick={() => scrollToSection('hero')}
+            onClick={handleLogoClick}
             className="flex items-center gap-2 min-h-[44px]"
+            aria-label={language === 'ar' ? 'العودة إلى الصفحة الرئيسية' : language === 'fr' ? "Retour à l'accueil" : 'Return to homepage'}
           >
             <span className="text-2xl">🌾</span>
             <span className="font-bold text-lg dark:text-white text-gray-900">
@@ -127,22 +175,36 @@ export default function Navbar() {
             </span>
           </button>
 
-          {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-1">
-            {navItems.map((item) => (
+            {primaryNavItems.map((item) => renderNavButton(item))}
+            <div ref={moreMenuRef} className="relative">
               <button
-                key={item}
-                onClick={() => handleNavClick(item)}
-                className="px-3 py-2 rounded-lg text-sm font-medium dark:text-gray-300 text-gray-600 dark:hover:text-cyan-400 hover:text-cyan-600 transition-colors min-h-[44px]"
+                onClick={() => setIsMoreOpen((open) => !open)}
+                className="px-3 py-2 rounded-lg text-sm font-medium dark:text-gray-300 text-gray-600 dark:hover:text-cyan-400 hover:text-cyan-600 transition-colors min-h-[44px] flex items-center gap-1"
+                aria-haspopup="menu"
+                aria-expanded={isMoreOpen}
               >
-                {t.nav[item as keyof typeof t.nav]}
+                {t.nav.more}
+                <ChevronDown size={15} className={`transition-transform ${isMoreOpen ? 'rotate-180' : ''}`} />
               </button>
-            ))}
+              <AnimatePresence>
+                {isMoreOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute right-0 mt-2 w-52 rounded-xl border dark:border-white/10 border-gray-200 dark:bg-[#0f1636]/95 bg-white/95 backdrop-blur-xl p-2 shadow-xl"
+                    role="menu"
+                  >
+                    {secondaryNavItems.map((item) => renderNavButton(item))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
 
-          {/* Right controls */}
           <div className="flex items-center gap-2">
-            {/* Language Switcher */}
             <button
               onClick={switchLang}
               className="px-3 py-1.5 rounded-lg text-sm font-semibold dark:bg-slate-800/60 bg-gray-100 dark:text-cyan-400 text-cyan-600 dark:hover:bg-slate-700/60 hover:bg-gray-200 transition-all min-h-[44px] min-w-[44px] flex items-center justify-center"
@@ -151,7 +213,6 @@ export default function Navbar() {
               {langLabels[language]}
             </button>
 
-            {/* Theme Toggle */}
             {mounted && (
               <button
                 onClick={toggleTheme}
@@ -162,16 +223,15 @@ export default function Navbar() {
               </button>
             )}
 
-            {/* Accent Color Customizer */}
             <div className="relative">
               <ThemeCustomizer />
             </div>
 
-            {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="lg:hidden p-2 rounded-lg dark:bg-slate-800/60 bg-gray-100 dark:text-white text-gray-900 dark:hover:bg-slate-700/60 hover:bg-gray-200 transition-all min-h-[44px] min-w-[44px] flex items-center justify-center"
-              aria-label="Toggle menu"
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isOpen}
             >
               {isOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -179,7 +239,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -190,18 +249,47 @@ export default function Navbar() {
             className="lg:hidden dark:bg-[#0a0e27]/95 bg-white/95 backdrop-blur-xl border-t dark:border-white/10 border-gray-200"
           >
             <div className="px-4 py-4 space-y-1">
-              {navItems.map((item, i) => (
-                <motion.button
+              {primaryNavItems.map((item, i) => (
+                <motion.div
                   key={item}
                   initial={{ opacity: 0, x: dir === 'rtl' ? 20 : -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  onClick={() => handleNavClick(item)}
-                  className="w-full text-left rtl:text-right px-4 py-3 rounded-lg text-sm font-medium dark:text-gray-300 text-gray-600 dark:hover:text-cyan-400 hover:text-cyan-600 dark:hover:bg-slate-800/40 hover:bg-gray-50 transition-colors min-h-[44px]"
                 >
-                  {t.nav[item as keyof typeof t.nav]}
-                </motion.button>
+                  {renderNavButton(item, true)}
+                </motion.div>
               ))}
+              <button
+                onClick={() => setIsMobileMoreOpen((open) => !open)}
+                className="w-full flex items-center justify-between text-left rtl:text-right px-4 py-3 rounded-lg text-sm font-semibold dark:text-cyan-400 text-cyan-600 dark:hover:bg-slate-800/40 hover:bg-gray-50 transition-colors min-h-[44px]"
+                aria-expanded={isMobileMoreOpen}
+                aria-controls="mobile-secondary-nav"
+              >
+                <span>{t.nav.more}</span>
+                <ChevronDown size={16} className={`transition-transform ${isMobileMoreOpen ? 'rotate-180' : ''}`} />
+              </button>
+              <AnimatePresence initial={false}>
+                {isMobileMoreOpen && (
+                  <motion.div
+                    id="mobile-secondary-nav"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="space-y-1 overflow-hidden pl-2 rtl:pl-0 rtl:pr-2"
+                  >
+                    {secondaryNavItems.map((item, i) => (
+                      <motion.div
+                        key={item}
+                        initial={{ opacity: 0, x: dir === 'rtl' ? 12 : -12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: i * 0.03 }}
+                      >
+                        {renderNavButton(item, true)}
+                      </motion.div>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </motion.div>
         )}
