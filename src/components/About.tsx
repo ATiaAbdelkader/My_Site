@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/lib/language-context';
-import { Download } from 'lucide-react';
+import { BookOpen, Download, ExternalLink, Linkedin } from 'lucide-react';
 import CvViewerModal from '@/components/CvViewerModal';
 
 export default function About() {
@@ -73,7 +73,7 @@ export default function About() {
               ))}
             </div>
 
-            {/* CV Buttons */}
+            {/* CV and profile links */}
             <div className="flex flex-wrap gap-3 pt-4">
               <CvViewerModal />
               <a
@@ -83,6 +83,28 @@ export default function About() {
               >
                 <Download size={16} />
                 {t.about.downloadCv}
+              </a>
+              <a
+                href="https://www.linkedin.com/in/abdelkaderatia/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-xl dark:bg-slate-800/60 bg-gray-100 dark:text-gray-200 text-gray-700 font-medium text-sm hover:text-cyan-400 transition-all flex items-center gap-2 min-h-[44px] border dark:border-white/10 border-gray-200"
+                aria-label="Visit Abdelkader Atia on LinkedIn"
+              >
+                <Linkedin size={16} />
+                LinkedIn
+                <ExternalLink size={13} />
+              </a>
+              <a
+                href="https://www.researchgate.net/profile/Atia-Abdelkader?ev=hdr_xprf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-xl dark:bg-slate-800/60 bg-gray-100 dark:text-gray-200 text-gray-700 font-medium text-sm hover:text-cyan-400 transition-all flex items-center gap-2 min-h-[44px] border dark:border-white/10 border-gray-200"
+                aria-label="Visit Abdelkader Atia on ResearchGate"
+              >
+                <BookOpen size={16} />
+                ResearchGate
+                <ExternalLink size={13} />
               </a>
             </div>
           </motion.div>

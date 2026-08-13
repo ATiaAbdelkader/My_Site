@@ -200,7 +200,7 @@ export default function Publications() {
                         className="flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-cyan-500 transition-colors min-h-[36px]"
                       >
                         <ExternalLink size={14} />
-                        View
+                        {pub.url.includes('researchgate.net') ? 'ResearchGate' : 'View'}
                       </a>
                     )}
                   </div>

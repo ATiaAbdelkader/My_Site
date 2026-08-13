@@ -116,6 +116,9 @@ export interface Translations {
       desc: string;
       cat: string;
       icon: string;
+      fullDesc?: string;
+      highlights?: string[];
+      link?: string;
     }>;
     viewDetails: string;
   };
@@ -350,6 +353,33 @@ export const translations: Record<Language, Translations> = {
         business: 'ريادة أعمال',
       },
       items: [
+        {
+          name: 'تطبيق تدريب مدرسة الأعمال الزراعية FBS',
+          desc: 'تطبيق ويب صممته وطوّرته لتقديم تدريب رقمي عملي للمزارعين ورواد الأعمال الزراعيين في الجزائر.',
+          fullDesc: 'رفيق رقمي لبرنامج مدرسة الأعمال الزراعية، يجمع بين وحدات تدريبية تفاعلية وحاسبة أرباح المزرعة ونظام إنجازات يساعد المتعلمين على تطبيق الممارسات الزراعية الجيدة واتخاذ قرارات أعمال أفضل.',
+          highlights: ['12 وحدة تدريبية', 'حاسبة أرباح المزرعة', 'تعلم قائم على الإنجازات'],
+          cat: 'app',
+          icon: '🌾',
+          link: 'https://fbs-36v5.vercel.app/',
+        },
+        {
+          name: 'SheepAtlas Algeria',
+          desc: 'منصة ويب صممتها وطوّرتها لذكاء سلالات الأغنام وإدارة القطعان واتخاذ قرارات إنتاجية قائمة على البيانات.',
+          fullDesc: 'منصة رقمية مجانية ومفتوحة المصدر لمربي الأغنام في الجزائر وشمال أفريقيا، تجمع بين التعرف على السلالات بالذكاء الاصطناعي، وإدارة القطيع، والوراثة، والصحة، والتغذية، والمناخ، وتحليل السوق في تجربة ثنائية اللغة وجاهزة للعمل دون اتصال.',
+          highlights: ['14 سلالة جزائرية', '89 أداة زراعية', 'بيانات محلية جاهزة للعمل دون اتصال'],
+          cat: 'app',
+          icon: '🐑',
+          link: 'https://algerian-sheep-e6af.vercel.app/#welcome',
+        },
+        {
+          name: 'Formula Atlas',
+          desc: 'منصة ويب صممتها وطوّرتها لتجميع أدوات الهندسة الزراعية والحسابات الذكية في مساحة عمل واحدة للمزرعة.',
+          fullDesc: 'نظام تشغيل زراعي مدعوم بالذكاء الاصطناعي يضم صيغًا زراعية وأدوات حسابية ونظم معلومات جغرافية وجدولة للري وفق FAO-56 ET₀ وتخطيطًا لدورة المحاصيل، ليستفيد منه المزارعون والباحثون والطلاب ومرشدو الإرشاد الزراعي.',
+          highlights: ['500 صيغة زراعية', '19 حاسبة مجانية', '10 متخصصين بالذكاء الاصطناعي وأدوات GIS'],
+          cat: 'app',
+          icon: '🧭',
+          link: 'https://fromula-atlas.vercel.app/',
+        },
         { name: 'تطبيق تحليل السائل المنوي بالذكاء الاصطناعي', desc: 'تطبيق ذكي لتقييم وتحليل جودة السائل المنوي باستخدام الفحص المجهري بالذكاء الاصطناعي', cat: 'app', icon: '🔬' },
         { name: 'AgriSkills Academy', desc: 'منصة تعليمية متكاملة للتدريب الزراعي وبناء القدرات المهنية مع شهادات معترف بها دوليًا', cat: 'business', icon: '🎓' },
         { name: 'برنامج FBS التدريبي', desc: 'برنامج تدريبي شامل كمدرب رئيسي مساعد في مدارس المزارعين الحقلية بدعم من GIZ/ABF', cat: 'training', icon: '🌾' },
@@ -609,6 +639,33 @@ export const translations: Record<Language, Translations> = {
         business: 'Business',
       },
       items: [
+        {
+          name: 'FBS Training App',
+          desc: 'A web app I designed and built to deliver practical digital training for farmers and agricultural entrepreneurs in Algeria.',
+          fullDesc: 'A digital companion for the Farmer Business School program, combining interactive learning modules, a farm-profit calculator, and achievement-based progression to help learners apply good agricultural practices and make stronger business decisions.',
+          highlights: ['12 training modules', 'Farm-profit calculator', 'Achievement-based learning'],
+          cat: 'app',
+          icon: '🌾',
+          link: 'https://fbs-36v5.vercel.app/',
+        },
+        {
+          name: 'SheepAtlas Algeria',
+          desc: 'A web platform I designed and built for sheep-breed intelligence, flock management, and data-informed production decisions.',
+          fullDesc: 'A free, open-source platform for sheep breeders in Algeria and North Africa, combining AI breed identification, herd management, genetics, health, feed, climate, and market intelligence in a bilingual, offline-ready experience.',
+          highlights: ['14 Algerian breeds', '89 agricultural tools', 'Offline-ready local data'],
+          cat: 'app',
+          icon: '🐑',
+          link: 'https://algerian-sheep-e6af.vercel.app/#welcome',
+        },
+        {
+          name: 'Formula Atlas',
+          desc: 'A web platform I designed and built to bring agronomy tools, smart calculations, and farm workflows into one workspace.',
+          fullDesc: 'An AI-powered farm operating system with agronomic formulas, interactive calculators, GIS workflows, FAO-56 ET₀ irrigation scheduling, and crop lifecycle planning for farmers, researchers, students, and extension agents.',
+          highlights: ['500 agronomic formulas', '19 free calculators', '10 AI specialists and GIS tools'],
+          cat: 'app',
+          icon: '🧭',
+          link: 'https://fromula-atlas.vercel.app/',
+        },
         { name: 'AI-Powered Semen Analysis App', desc: 'Smart application for evaluating and analyzing semen quality using AI-powered microscopy techniques', cat: 'app', icon: '🔬' },
         { name: 'AgriSkills Academy', desc: 'Integrated educational platform for agricultural training and professional capacity building with internationally recognized certifications', cat: 'business', icon: '🎓' },
         { name: 'FBS Training Program', desc: 'Comprehensive training program as Assistant Master Trainer in Farmer Business School (FBS) supported by GIZ/ABF', cat: 'training', icon: '🌾' },
@@ -868,6 +925,33 @@ export const translations: Record<Language, Translations> = {
         business: 'Entreprise',
       },
       items: [
+        {
+          name: 'Application FBS Training',
+          desc: "Application web que j'ai conçue et développée pour proposer une formation numérique pratique aux agriculteurs et entrepreneurs agricoles en Algérie.",
+          fullDesc: "Compagnon numérique du programme Farmer Business School, réunissant des modules d'apprentissage interactifs, un calculateur de rentabilité agricole et une progression par réussites pour aider les apprenants à appliquer les bonnes pratiques agricoles.",
+          highlights: ['12 modules de formation', 'Calculateur de rentabilité agricole', 'Apprentissage par réussites'],
+          cat: 'app',
+          icon: '🌾',
+          link: 'https://fbs-36v5.vercel.app/',
+        },
+        {
+          name: 'SheepAtlas Algeria',
+          desc: "Plateforme web que j'ai conçue et développée pour l'intelligence des races ovines, la gestion des troupeaux et les décisions d'élevage fondées sur les données.",
+          fullDesc: "Plateforme gratuite et open source pour les éleveurs ovins d'Algérie et d'Afrique du Nord, combinant identification des races par IA, gestion du troupeau, génétique, santé, alimentation, climat et intelligence de marché dans une expérience bilingue et utilisable hors ligne.",
+          highlights: ['14 races algériennes', '89 outils agricoles', 'Données locales utilisables hors ligne'],
+          cat: 'app',
+          icon: '🐑',
+          link: 'https://algerian-sheep-e6af.vercel.app/#welcome',
+        },
+        {
+          name: 'Formula Atlas',
+          desc: "Plateforme web que j'ai conçue et développée pour réunir les outils agronomiques, les calculs intelligents et les flux de travail agricoles dans un même espace.",
+          fullDesc: "Système d'exploitation agricole alimenté par l'IA, avec formules agronomiques, calculateurs interactifs, outils SIG, planification de l'irrigation selon FAO-56 ET₀ et planification du cycle des cultures pour agriculteurs, chercheurs, étudiants et conseillers agricoles.",
+          highlights: ['500 formules agronomiques', '19 calculateurs gratuits', '10 spécialistes IA et outils SIG'],
+          cat: 'app',
+          icon: '🧭',
+          link: 'https://fromula-atlas.vercel.app/',
+        },
         { name: 'Application Analyse Semence par IA', desc: "Application intelligente pour l'évaluation et l'analyse de la qualité du sperme par microscopie alimentée par l'IA", cat: 'app', icon: '🔬' },
         { name: 'AgriSkills Academy', desc: "Plateforme éducative intégrée pour la formation agricole et le renforcement des capacités avec certifications internationales reconnues", cat: 'business', icon: '🎓' },
         { name: 'Programme FBS', desc: "Programme de formation complet en tant que Formateur Maître Assistant en Farmer Business School (FBS) soutenu par GIZ/ABF", cat: 'training', icon: '🌾' },

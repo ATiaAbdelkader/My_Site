@@ -53,8 +53,8 @@ export const academicProfiles: AcademicProfile[] = [
   {
     id: 'researchgate',
     name: 'ResearchGate',
-    url: 'https://www.researchgate.net/profile/Abdelkader-Atia',
-    username: 'Abdelkader-Atia',
+    url: 'https://www.researchgate.net/profile/Atia-Abdelkader?ev=hdr_xprf',
+    username: 'Atia-Abdelkader',
     icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5l-3-3 1.41-1.41L11 13.67V7h2v6.67l1.59-1.58L16 13.5l-3 3-1 1-1-1z',
     color: '#00D0AF',
     enabled: true,

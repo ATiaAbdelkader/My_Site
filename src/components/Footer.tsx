@@ -25,7 +25,7 @@ export default function Footer() {
   }, []);
 
   const socialLinks = [
-    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/abdelkader-atia-89061a146/' },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/abdelkaderatia/' },
     { name: 'Facebook', href: 'https://www.facebook.com/abdelkader.atia' },
   ];
 

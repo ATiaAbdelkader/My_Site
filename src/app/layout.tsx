@@ -65,7 +65,8 @@ export default function RootLayout({
     sameAs: [
       `https://orcid.org/${orcidId}`,
       `https://scholar.google.com/citations?user=${googleScholarId}`,
-      "https://www.researchgate.net/profile/Abdelkader-Atia",
+      "https://www.linkedin.com/in/abdelkaderatia/",
+      "https://www.researchgate.net/profile/Atia-Abdelkader?ev=hdr_xprf",
       "https://github.com/ATiaAbdelkader",
     ],
     knowsAbout: [

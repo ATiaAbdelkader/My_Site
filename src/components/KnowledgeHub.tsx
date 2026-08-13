@@ -82,7 +82,7 @@ export default function KnowledgeHub() {
                       {thought.text}
                     </p>
                     <a
-                      href={thought.platform === 'facebook' ? 'https://www.facebook.com/abdelkader.atia' : 'https://www.linkedin.com/in/abdelkader-atia-89061a146/'}
+                      href={thought.platform === 'facebook' ? 'https://www.facebook.com/abdelkader.atia' : 'https://www.linkedin.com/in/abdelkaderatia/'}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-cyan-400 text-xs font-semibold hover:text-cyan-300 flex items-center gap-1"
