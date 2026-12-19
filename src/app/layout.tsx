@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/lib/language-context";
 import { orcidId, googleScholarId } from "@/data/academic-profiles";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 const cairo = Cairo({
   variable: "--font-cairo",
@@ -13,6 +14,8 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: '/' },
   title: "Abdelkader Atia | PhD Researcher & Agricultural Innovator",
   description:
     "Abdelkader Atia — PhD Researcher, Agricultural Trainer, and Digital Innovation Expert. Specializing in semen quality and sustainable livestock production.",
@@ -32,6 +35,10 @@ export const metadata: Metadata = {
     title: "Abdelkader Atia | PhD Researcher & Agricultural Innovator",
     description:
       "Professional specializing in scientific research, training, and digital innovation in agriculture",
+    url: '/',
+    siteName: SITE_NAME,
+    locale: 'en_US',
+    alternateLocale: ['ar_DZ', 'fr_FR'],
     type: "website",
   },
   twitter: {
@@ -56,7 +63,7 @@ export default function RootLayout({
     jobTitle: "PhD Researcher & Agricultural Innovator",
     description:
       "PhD Researcher specializing in animal sciences, semen quality, and sustainable livestock production",
-    url: "https://abdelkaderatia.com",
+    url: SITE_URL,
     identifier: {
       "@type": "PropertyValue",
       name: "ORCID iD",
