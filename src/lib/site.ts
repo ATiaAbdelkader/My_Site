@@ -1,12 +1,23 @@
 /**
- * Single source of truth for the site's canonical URL.
+ * Canonical site URL — single source of truth for metadata, sitemap,
+ * robots, and structured data.
  *
- * Set NEXT_PUBLIC_SITE_URL in the hosting environment to override.
- * The default matches the domain previously used in sitemap.xml/robots.txt;
- * structured data previously used a different domain, which split SEO signals.
+ * Resolution order:
+ * 1. NEXT_PUBLIC_SITE_URL, if set (use this once a custom domain exists).
+ * 2. VERCEL_PROJECT_PRODUCTION_URL, provided automatically by Vercel
+ *    (the project's production *.vercel.app domain).
+ * 3. Local development fallback.
  */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://abdelkader-atia.com'
-).replace(/\/$/, '');
+function resolveSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  if (explicit) return explicit.replace(/\/$/, "");
 
-export const SITE_NAME = 'Abdelkader Atia';
+  const vercelProduction = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (vercelProduction) return `https://${vercelProduction}`;
+
+  return "http://localhost:3000";
+}
+
+export const SITE_URL = resolveSiteUrl();
+
+export const SITE_NAME = "Abdelkader Atia";
