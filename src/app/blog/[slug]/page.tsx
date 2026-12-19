@@ -1,9 +1,6 @@
 import { notFound } from 'next/navigation';
 import BlogArticlePage from './BlogArticlePage';
 
-export const metadata = {
-  title: 'Blog | Abdelkader Atia',
-};
 
 const articles: Record<string, any> = {
   'smart-agriculture-algeria': {
@@ -46,6 +43,30 @@ const articles: Record<string, any> = {
 
 export function generateStaticParams() {
   return Object.keys(articles).map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const article = articles[slug];
+  if (!article) return { title: 'Blog | Abdelkader Atia' };
+
+  const description = String(article.contentEn ?? '').slice(0, 160).trim();
+  return {
+    title: `${article.titleEn} | Abdelkader Atia`,
+    description,
+    alternates: { canonical: `/blog/${slug}` },
+    openGraph: {
+      title: article.titleEn,
+      description,
+      url: `/blog/${slug}`,
+      type: 'article',
+      publishedTime: article.date,
+    },
+  };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
