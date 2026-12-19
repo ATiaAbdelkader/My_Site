@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
 const allowedConsultationTypes = new Set(['research', 'training', 'data', 'general']);
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -39,6 +40,18 @@ function isFutureCalendarDate(value: string) {
 }
 
 export async function POST(request: NextRequest) {
+  const rateLimit = checkRateLimit(
+    `booking:${getClientIp(request)}`,
+    5,
+    10 * 60 * 1000
+  );
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please try again later.' },
+      { status: 429, headers: { 'Retry-After': String(rateLimit.retryAfterSeconds) } }
+    );
+  }
+
   let body: BookingPayload;
 
   try {
@@ -77,7 +90,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Name must be between 2 and 120 characters' }, { status: 400 });
   }
 
-  if (!emailRegex.test(email)) {
+  if (email.length > 254 || !emailRegex.test(email)) {
     return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
   }
 

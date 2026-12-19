@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import ZAI from 'z-ai-web-dev-sdk';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
 const SYSTEM_PROMPT = `You are the AI assistant for Abdelkader Atia's portfolio website. You help visitors learn about Abdelkader's work, research, and services. Be friendly, professional, and concise.
 
@@ -72,6 +73,18 @@ const SYSTEM_PROMPT = `You are the AI assistant for Abdelkader Atia's portfolio 
 - Never make up information that isn't provided above`;
 
 export async function POST(request: NextRequest) {
+  const rateLimit = checkRateLimit(
+    `chat:${getClientIp(request)}`,
+    20,
+    10 * 60 * 1000
+  );
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please try again later.' },
+      { status: 429, headers: { 'Retry-After': String(rateLimit.retryAfterSeconds) } }
+    );
+  }
+
   try {
     const { messages, language } = await request.json();
 
@@ -89,8 +102,29 @@ export async function POST(request: NextRequest) {
       content: SYSTEM_PROMPT + (language ? `\n\nThe visitor's preferred language is ${language}. Respond in that language.` : ''),
     };
 
+    // Only forward plain user/assistant turns with bounded size, so a
+    // visitor cannot inject their own system prompt or huge payloads.
+    const safeMessages = messages
+      .filter(
+        (m: unknown): m is { role: 'user' | 'assistant'; content: string } =>
+          typeof m === 'object' &&
+          m !== null &&
+          ((m as { role?: unknown }).role === 'user' ||
+            (m as { role?: unknown }).role === 'assistant') &&
+          typeof (m as { content?: unknown }).content === 'string'
+      )
+      .slice(-10)
+      .map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
+
+    if (safeMessages.length === 0) {
+      return NextResponse.json(
+        { error: 'Messages array is required' },
+        { status: 400 }
+      );
+    }
+
     const completion = await zai.chat.completions.create({
-      messages: [systemMessage, ...messages.slice(-10)],
+      messages: [systemMessage, ...safeMessages],
       temperature: 0.7,
       max_tokens: 500,
     });
