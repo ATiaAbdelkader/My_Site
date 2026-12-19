@@ -4,12 +4,22 @@ node_modules/
 # Build output
 .next/
 
-# Environment files
+# Environment files (never commit real secrets)
 .env
-.env*.local
+.env.*
+!.env.example
 
 # Database
 db/
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime / generated artifacts
+*.pid
+ops/data/
+ops/exports/
+upload/
 
 # Logs
 *.log
@@ -22,7 +32,7 @@ db/
 skills/
 tool-results/
 agent-ctx/
-worklog.md/
+worklog.md
 
 # OS
 .DS_Store

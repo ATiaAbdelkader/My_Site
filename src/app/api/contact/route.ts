@@ -1,11 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
 function asTrimmedString(value: unknown) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
 export async function POST(request: NextRequest) {
+  const rateLimit = checkRateLimit(
+    `contact:${getClientIp(request)}`,
+    5,
+    10 * 60 * 1000
+  );
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please try again later.' },
+      { status: 429, headers: { 'Retry-After': String(rateLimit.retryAfterSeconds) } }
+    );
+  }
+
   try {
     const body = (await request.json()) as Record<string, unknown>;
     const name = asTrimmedString(body.name);
@@ -24,6 +37,13 @@ export async function POST(request: NextRequest) {
     if (!emailRegex.test(email)) {
       return NextResponse.json(
         { error: 'Invalid email address' },
+        { status: 400 }
+      );
+    }
+
+    if (name.length > 120 || subject.length > 200 || email.length > 254 || message.length > 5000) {
+      return NextResponse.json(
+        { error: 'One or more fields are too long' },
         { status: 400 }
       );
     }
