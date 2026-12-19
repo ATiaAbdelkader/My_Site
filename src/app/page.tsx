@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
@@ -20,13 +21,17 @@ import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import ScrollToTop from '@/components/ScrollToTop';
-import Onboarding from '@/components/Onboarding';
-import Chatbot from '@/components/Chatbot';
 import ScrollProgress from '@/components/ScrollProgress';
-import SmartNotifications from '@/components/SmartNotifications';
-import InteractiveMap from '@/components/InteractiveMap';
-import ImageGallery from '@/components/ImageGallery';
-import BookingCalendar from '@/components/BookingCalendar';
+
+// Heavy / below-the-fold widgets are code-split so the first paint only
+// ships the core sections. Chatbot, onboarding and notifications are
+// client-only UI, so they skip server rendering entirely.
+const Onboarding = dynamic(() => import('@/components/Onboarding'), { ssr: false });
+const Chatbot = dynamic(() => import('@/components/Chatbot'), { ssr: false });
+const SmartNotifications = dynamic(() => import('@/components/SmartNotifications'), { ssr: false });
+const InteractiveMap = dynamic(() => import('@/components/InteractiveMap'));
+const ImageGallery = dynamic(() => import('@/components/ImageGallery'));
+const BookingCalendar = dynamic(() => import('@/components/BookingCalendar'));
 
 const STORAGE_KEY = 'portfolio-onboarding-completed';
 

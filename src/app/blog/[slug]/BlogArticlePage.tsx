@@ -61,7 +61,7 @@ export default function BlogArticlePage({ article, slug }: { article: any; slug:
         >
           {/* Cover image */}
           <div className="w-full aspect-[2/1] rounded-2xl overflow-hidden mb-8 border border-white/10">
-            <img src={article.image} alt={title} className="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src={article.image} alt={title} className="w-full h-full object-cover" />
           </div>
 
           {/* Meta */}
