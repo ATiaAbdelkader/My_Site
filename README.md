@@ -1,95 +1,67 @@
-# Abdelkader Atia - Personal Website
+# Abdelkader Atia — Personal Website
 
-Bilingual personal website for Abdelkader Atia, PhD Researcher & Agricultural Innovator.
+Personal academic portfolio for **Abdelkader Atia**, PhD researcher in agronomy at the University of El Oued, Algeria. Research focus: sheep reproduction, semen preservation, and AI-driven tools for livestock and agriculture.
+
+## Tech stack
+
+- **Next.js** (App Router) with **React** and **TypeScript**
+- **Tailwind CSS v4** (CSS-first configuration in `src/app/globals.css`)
+- **Prisma** with PostgreSQL for contact messages, bookings, and analytics
+- Arabic (RTL), English, and French interface support
 
 ## Features
 
-- **Bilingual Support**: Arabic (RTL) and English (LTR) versions
-- **Responsive Design**: Mobile-first approach with Tailwind CSS
-- **Dark/Light Theme**: Toggle between themes
-- **Accessibility**: ARIA labels, skip-to-content links, keyboard navigation
-- **SEO Optimized**: Structured data (JSON-LD), Twitter Cards, canonical URLs, sitemap
-- **Print Friendly**: Optimized CSS for printing
+- Publications, projects, blog, talks, teaching, and grants sections
+- Booking calendar and contact form with server-side validation and rate limiting
+- Admin dashboard protected by a signed, expiring httpOnly session cookie
+- AI chatbot assistant
+- Generated sitemap and robots rules, canonical URLs, OpenGraph metadata, and Person structured data
+- Security headers (HSTS, frame options, referrer and permissions policies)
 
-## Project Structure
+## Getting started
 
-```
-E:\My Site ATia\
-├── index.html              # Arabic version (RTL)
-├── index-en.html           # English version (LTR)
-├── assets/
-│   ├── css/
-│   │   └── style.css       # Main stylesheet
-│   ├── js/
-│   │   ├── main-ar.js      # Arabic JavaScript
-│   │   └── main-en.js      # English JavaScript
-│   └── images/             # Image assets
-├── sitemap.xml             # SEO sitemap
-├── robots.txt              # Search engine directives
-├── package.json            # Build scripts
-└── .gitignore              # Git ignore rules
-```
-
-## Setup
-
-1. Clone or download the project
-2. Open `index.html` (Arabic) or `index-en.html` (English) in a browser
-3. For development with live reload:
-   ```bash
-   npm install
-   npm run dev
-   ```
-
-## Build Scripts
+Requirements: Node.js 20 or newer.
 
 ```bash
-# Start local development server
+npm ci
+cp .env.example .env   # then fill in real values locally — never commit .env
 npm run dev
-
-# Minify CSS
-npm run minify-css
-
-# Minify JavaScript
-npm run minify-js
 ```
 
-## Customization
+The development server runs on http://localhost:3000.
 
-### Colors
-Edit the Tailwind config in the `<script>` tag in each HTML file:
-```javascript
-colors: {
-  navy: { 900: '#0a0e27', 800: '#0f1538', 700: '#151d4a', 600: '#1b2660' },
-  cyan: { 400: '#22d3ee', 500: '#06b6d4', 600: '#0891b2' },
-  gold: { 400: '#fbbf24', 500: '#f59e0b' }
-}
+## Environment variables
+
+See `.env.example` for the required keys (`DATABASE_URL`, `DIRECT_URL`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, and optionally `NEXT_PUBLIC_SITE_URL`). In production, set these in your hosting provider's environment settings only.
+
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Generate the Prisma client and build for production |
+| `npm run start` | Start the production server |
+| `npm run lint` | Lint `src` and `next.config.ts` |
+| `npm run typecheck` | Generate the Prisma client and type-check |
+| `npm test` | Run the test suite |
+
+## Project structure
+
+```
+src/
+  app/          Routes (home, blog, publications, admin, API)
+  components/   UI sections and widgets
+  data/         Publications, projects, and other content data
+  lib/          Auth, rate limiting, database, and shared utilities
+prisma/         Database schema
+public/         Static assets (CV, logo, images)
+tests/          Contract tests
 ```
 
-### Content
-- Edit projects data in `assets/js/main-ar.js` and `assets/js/main-en.js`
-- Update testimonials in the same files
-- Modify HTML content directly in `index.html` and `index-en.html`
+> Note: the repository also contains an older static HTML version of the site (`index.html`, `assets/`, `ops/`). The Next.js app in `src/` is the current site; the legacy files are kept for reference pending removal.
 
-### Contact Form
-The contact form currently logs to console. To enable actual email sending:
-1. Integrate with Formspree, Netlify Forms, or a custom backend
-2. Update the `handleContact` function in the JS files
+## Links
 
-## Deployment
-
-Deploy to any static hosting service:
-- **Netlify**: Drag and drop the folder
-- **Vercel**: Connect to Git repository
-- **GitHub Pages**: Push to gh-pages branch
-- **Static server**: Use `npm run dev` or any static file server
-
-## Browser Support
-
-- Chrome/Edge (latest)
-- Firefox (latest)
-- Safari (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## License
-
-MIT License - feel free to use for personal projects.
+- ResearchGate: https://www.researchgate.net/profile/Atia-Abdelkader
+- ORCID: https://orcid.org/0000-0001-6311-9509
+- LinkedIn: https://www.linkedin.com/in/abdelkaderatia/

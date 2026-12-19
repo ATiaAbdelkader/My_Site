@@ -15,7 +15,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  reactStrictMode: false,
+  reactStrictMode: true,
   allowedDevOrigins: [
     '.space-z.ai',
     '.vercel.app',
