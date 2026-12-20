@@ -117,10 +117,13 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="glass-card rounded-2xl p-6 space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs dark:text-gray-400 text-gray-500 mb-1.5">
+                  <label htmlFor="contact-name" className="block text-xs dark:text-gray-400 text-gray-500 mb-1.5">
                     {t.contact.namePlaceholder}
                   </label>
                   <input
+                    id="contact-name"
+                    name="name"
+                    autoComplete="name"
                     type="text"
                     required
                     value={formData.name}
@@ -130,10 +133,13 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs dark:text-gray-400 text-gray-500 mb-1.5">
+                  <label htmlFor="contact-email" className="block text-xs dark:text-gray-400 text-gray-500 mb-1.5">
                     {t.contact.emailPlaceholder}
                   </label>
                   <input
+                    id="contact-email"
+                    name="email"
+                    autoComplete="email"
                     type="email"
                     required
                     value={formData.email}
@@ -145,10 +151,12 @@ export default function Contact() {
               </div>
 
               <div>
-                <label className="block text-xs dark:text-gray-400 text-gray-500 mb-1.5">
+                <label htmlFor="contact-subject" className="block text-xs dark:text-gray-400 text-gray-500 mb-1.5">
                   {t.contact.subjectLabel}
                 </label>
                 <select
+                  id="contact-subject"
+                  name="subject"
                   required
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
@@ -162,10 +170,12 @@ export default function Contact() {
               </div>
 
               <div>
-                <label className="block text-xs dark:text-gray-400 text-gray-500 mb-1.5">
+                <label htmlFor="contact-message" className="block text-xs dark:text-gray-400 text-gray-500 mb-1.5">
                   {t.contact.messagePlaceholder}
                 </label>
                 <textarea
+                  id="contact-message"
+                  name="message"
                   required
                   rows={4}
                   value={formData.message}
@@ -191,6 +201,8 @@ export default function Contact() {
               {/* Success Message */}
               {status === 'success' && (
                 <motion.div
+                  role="status"
+                  aria-live="polite"
                   initial={{ opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-center gap-2 text-emerald-400 text-sm font-medium p-3 rounded-xl dark:bg-emerald-500/10 bg-emerald-50"
@@ -203,6 +215,7 @@ export default function Contact() {
               {/* Error Message */}
               {status === 'error' && (
                 <motion.div
+                  role="alert"
                   initial={{ opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-center gap-2 text-red-400 text-sm font-medium p-3 rounded-xl dark:bg-red-500/10 bg-red-50"

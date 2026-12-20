@@ -112,3 +112,18 @@ test('CV download points at a real file', () => {
     `${match[1]} is a placeholder-sized file`
   );
 });
+
+test('accessibility basics: skip link, form labels, reduced motion', () => {
+  const page = read('src/app/page.tsx');
+  assert.ok(page.includes('href="#main-content"'), 'skip link missing');
+  assert.ok(page.includes('id="main-content"'), 'main landmark id missing');
+  const contact = read('src/components/Contact.tsx');
+  for (const id of ['contact-name', 'contact-email', 'contact-subject', 'contact-message']) {
+    assert.ok(contact.includes(`htmlFor="${id}"`), `label for ${id} missing`);
+    assert.ok(contact.includes(`id="${id}"`), `field ${id} missing`);
+  }
+  assert.ok(contact.includes('aria-live="polite"'), 'status live region missing');
+  const css = read('src/app/globals.css');
+  assert.ok(css.includes('prefers-reduced-motion'), 'reduced-motion CSS missing');
+  assert.ok(css.includes(':focus-visible'), 'focus-visible styles missing');
+});
