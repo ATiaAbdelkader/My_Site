@@ -53,13 +53,19 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-cyan-600 focus:text-white focus:font-medium"
+      >
+        Skip to main content
+      </a>
       <ScrollProgress />
       {mounted && showOnboarding && (
         <Onboarding onComplete={handleOnboardingComplete} />
       )}
       <Navbar />
       <SmartNotifications />
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         <Hero />
         <About />
         <Skills />
