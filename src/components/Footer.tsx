@@ -69,6 +69,31 @@ export default function Footer() {
           </div>
         )}
 
+        {/* QR code to share the site */}
+        <div className="flex flex-col items-center gap-2 pb-8">
+          <a
+            href="/qr-site.svg"
+            download="abdelkader-atia-site-qr.svg"
+            aria-label="Download QR code for this website"
+            className="rounded-2xl bg-white p-2 shadow-lg shadow-cyan-500/10 hover:shadow-cyan-500/25 transition-shadow"
+          >
+            <img
+              src="/qr-site.svg"
+              alt="QR code linking to https://my-site-u2l1.vercel.app"
+              width={112}
+              height={112}
+              loading="lazy"
+            />
+          </a>
+          <span className="text-xs dark:text-gray-400 text-gray-500">
+            {language === 'ar'
+              ? 'امسح لزيارة الموقع'
+              : language === 'fr'
+                ? 'Scannez pour visiter le site'
+                : 'Scan to visit this site'}
+          </span>
+        </div>
+
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Copyright */}
           <div className="flex items-center gap-2 dark:text-gray-400 text-gray-500 text-sm">
