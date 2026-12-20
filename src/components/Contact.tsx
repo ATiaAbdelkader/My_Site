@@ -69,7 +69,7 @@ export default function Contact() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <span className="text-cyan-400 text-sm font-semibold">{t.contact.sectionLabel}</span>
+          <span className="block text-cyan-400 text-sm font-semibold tracking-wide uppercase">{t.contact.sectionLabel}</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold dark:text-white text-gray-900 mt-3 gradient-border inline-block pb-3">
             {t.contact.title}
           </h2>
@@ -98,7 +98,7 @@ export default function Contact() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs dark:text-gray-500 text-gray-400 mb-0.5">{info.label}</p>
-                  <p className="dark:text-white text-gray-900 font-medium text-sm truncate">
+                  <p className="dark:text-white text-gray-900 font-medium text-sm break-words">
                     {info.value}
                   </p>
                 </div>

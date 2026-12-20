@@ -62,8 +62,14 @@ export default function BlogPage() {
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-16">
+    <div className="min-h-screen pt-10 sm:pt-24 pb-16">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          className="inline-flex items-center min-h-[44px] text-sm font-medium text-cyan-500 hover:text-cyan-400 mb-6"
+        >
+          ← {language === 'ar' ? 'العودة إلى الرئيسية' : language === 'fr' ? "Retour à l'accueil" : 'Back to home'}
+        </Link>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
