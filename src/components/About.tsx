@@ -34,7 +34,7 @@ export default function About() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <span className="text-cyan-400 text-sm font-semibold">{t.about.getToKnow}</span>
+          <span className="block text-cyan-400 text-sm font-semibold tracking-wide uppercase">{t.about.getToKnow}</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold dark:text-white text-gray-900 mt-3 gradient-border inline-block pb-3">
             {t.about.title}
           </h2>

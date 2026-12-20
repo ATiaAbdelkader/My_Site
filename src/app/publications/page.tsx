@@ -220,7 +220,7 @@ export default function PublicationsPage() {
               <span className="text-xs text-gray-500">Year:</span>
               <button
                 onClick={() => setYearFilter('all')}
-                className={`px-2.5 py-1 rounded-md text-xs transition-all min-h-[32px] ${
+                className={`px-2.5 py-1 rounded-md text-xs transition-all min-h-[44px] ${
                   yearFilter === 'all'
                     ? 'bg-cyan-500/20 text-cyan-400'
                     : 'dark:text-gray-400 text-gray-600 hover:text-cyan-400'
@@ -232,7 +232,7 @@ export default function PublicationsPage() {
                 <button
                   key={y}
                   onClick={() => setYearFilter(y)}
-                  className={`px-2.5 py-1 rounded-md text-xs transition-all min-h-[32px] ${
+                  className={`px-2.5 py-1 rounded-md text-xs transition-all min-h-[44px] ${
                     yearFilter === y
                       ? 'bg-cyan-500/20 text-cyan-400'
                       : 'dark:text-gray-400 text-gray-600 hover:text-cyan-400'
@@ -251,7 +251,7 @@ export default function PublicationsPage() {
                 </span>
                 <button
                   onClick={clearFilters}
-                  className="text-xs text-cyan-400 hover:text-cyan-300 flex items-center gap-1 min-h-[32px]"
+                  className="text-xs text-cyan-400 hover:text-cyan-300 flex items-center gap-1 min-h-[44px]"
                 >
                   <X size={12} />
                   Clear filters
@@ -329,7 +329,7 @@ export default function PublicationsPage() {
                                 onClick={() =>
                                   setTagFilter(tagFilter === tag ? null : tag)
                                 }
-                                className={`text-xs px-2 py-0.5 rounded-full transition-all min-h-[28px] ${
+                                className={`text-xs px-2 py-0.5 rounded-full transition-all min-h-[44px] px-3 ${
                                   tagFilter === tag
                                     ? 'bg-cyan-500 text-white'
                                     : 'dark:bg-slate-700/50 bg-gray-100 dark:text-gray-300 text-gray-600 hover:bg-cyan-500/20 hover:text-cyan-400'
@@ -398,7 +398,7 @@ export default function PublicationsPage() {
                     onClick={() =>
                       setTagFilter(tagFilter === tag ? null : tag)
                     }
-                    className={`text-xs px-3 py-1.5 rounded-full transition-all min-h-[32px] ${
+                    className={`text-xs px-3 py-1.5 rounded-full transition-all min-h-[44px] ${
                       tagFilter === tag
                         ? 'bg-cyan-500 text-white'
                         : 'dark:bg-slate-800/60 bg-gray-100 dark:text-gray-300 text-gray-600 hover:bg-cyan-500/20 hover:text-cyan-400'

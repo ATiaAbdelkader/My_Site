@@ -45,7 +45,7 @@ export default function SmartNotifications() {
   };
 
   return (
-    <div className="fixed top-20 right-4 z-[70] flex flex-col gap-2 max-w-sm">
+    <div className="fixed top-20 right-4 left-4 sm:left-auto z-[70] flex flex-col gap-2 max-w-sm ml-auto">
       <AnimatePresence>
         {notifications.map((notif) => (
           <motion.div

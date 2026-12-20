@@ -63,7 +63,7 @@ export default function Projects() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <span className="text-cyan-400 text-sm font-semibold">{t.projects.sectionLabel}</span>
+          <span className="block text-cyan-400 text-sm font-semibold tracking-wide uppercase">{t.projects.sectionLabel}</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold dark:text-white text-gray-900 mt-3 gradient-border inline-block pb-3">
             {t.projects.title}
           </h2>

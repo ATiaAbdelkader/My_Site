@@ -48,7 +48,7 @@ export default function PrivacyPage() {
           .
         </p>
         <p className="pt-4">
-          <Link className="underline" href="/">
+          <Link className="inline-flex items-center min-h-[44px] underline" href="/">
             ← Back to home
           </Link>
         </p>
