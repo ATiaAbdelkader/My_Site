@@ -76,6 +76,12 @@ export default function Footer() {
             <span>{t.footer.copyright}</span>
           </div>
 
+          {/* Legal Links */}
+          <div className="flex items-center gap-4">
+            <a href="/privacy" className="dark:text-gray-400 text-gray-500 hover:text-cyan-400 transition-colors text-sm font-medium">Privacy</a>
+            <a href="/terms" className="dark:text-gray-400 text-gray-500 hover:text-cyan-400 transition-colors text-sm font-medium">Terms</a>
+          </div>
+
           {/* Social Links */}
           <div className="flex items-center gap-4">
             {socialLinks.map((link) => (

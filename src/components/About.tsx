@@ -3,7 +3,6 @@
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/lib/language-context';
 import { BookOpen, Download, ExternalLink, Linkedin } from 'lucide-react';
-import CvViewerModal from '@/components/CvViewerModal';
 
 export default function About() {
   const { t } = useLanguage();
@@ -75,9 +74,8 @@ export default function About() {
 
             {/* CV and profile links */}
             <div className="flex flex-wrap gap-3 pt-4">
-              <CvViewerModal />
               <a
-                href="/CV_AbdelkaderAtia.pdf"
+                href="/CV_AbdelkaderAtia.docx"
                 download
                 className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-cyan-600 text-white font-medium text-sm hover:from-cyan-400 hover:to-cyan-500 transition-all flex items-center gap-2 min-h-[44px] shadow-lg shadow-cyan-500/20"
               >
